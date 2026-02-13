@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gift Me 💚</title>
+<style>
+body {
+  background: #0f172a;
+  color: #00ff88;
+  font-family: monospace;
+  text-align: center;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+button {
+  background: #00ff88;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  color: black;
+}
+
+.hidden { display: none; }
+
+img {
+  margin-top: 20px;
+  width: 260px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px #00ff88;
+}
+
+.heart {
+  position: fixed;
+  font-size: 22px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity:1;}
+  100% { transform: translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>✔ title: gift me</h1>
+
+<button onclick="deployLove()">Click to Open 💚</button>
+
+<div id="console" class="hidden">
+  <p>✔ Initializing Love Engine...</p>
+  <p>✔ Deploying Hearts...</p>
+  <p>✔ Loading Surprise...</p>
+</div>
+
+<div id="result" class="hidden">
+  <h2>✔ Photo Loaded: SUCCESS 💚</h2>
+  <img src="photo.jpg">
+</div>
+
+<script>
+function deployLove() {
+  document.getElementById("console").classList.remove("hidden");
+
+  for (let i = 0; i < 35; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+  }
+
+  setTimeout(() => {
+    document.getElementById("result").classList.remove("hidden");
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
